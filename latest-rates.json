@@ -1,22 +1,27 @@
 {
-  "generatedAt": "2026-11-27T15:28:59+00:00",
-  "source": "Bank of Taiwan daily CSV＋open.er-api.com TWD base（補齊缺少幣別）",
+  "generatedAt": "2026-11-30T17:19:01+00:00",
+  "source": "open.er-api.com TWD base（補齊缺少幣別）",
   "rates": {
     "TWD": 1.0,
-    "USD": 32.879,
-    "JPY": 0.2045,
-    "EUR": 35.8655,
-    "CNY": 4.92395,
-    "HKD": 4.1745,
-    "THB": 0.8969,
-    "KRW": 0.02292,
-    "GBP": 42.9505,
-    "AUD": 21.784,
-    "CAD": 23.004,
-    "SGD": 25.446,
-    "IDR": 0.00148,
-    "MYR": 6.966,
-    "MOP": 4.082033
+    "USD": 32.965222,
+    "JPY": 0.206718,
+    "EUR": 36.077639,
+    "CNY": 4.943154,
+    "HKD": 4.213152,
+    "THB": 0.972446,
+    "KRW": 0.024697,
+    "GBP": 43.213344,
+    "AUD": 21.904845,
+    "CAD": 23.145469,
+    "SGD": 25.559759,
+    "IDR": 0.001797,
+    "MYR": 8.001024,
+    "MOP": 4.090548
   },
-  "errors": []
+  "errors": [
+    {
+      "source": "Bank of Taiwan daily CSV",
+      "error": "Bank of Taiwan CSV is not available"
+    }
+  ]
 }
