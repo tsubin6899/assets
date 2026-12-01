@@ -8,5 +8,8 @@ for(const name of fs.readdirSync(root))if(/\.(html|js|css|json|webmanifest)$/.te
 fs.copyFileSync(path.join(root,'finance-center.html'),path.join(output,'index.html'));
 fs.cpSync(path.join(root,'icons'),path.join(output,'icons'),{recursive:true});
 fs.copyFileSync(path.join(root,'shiguang-islands.jpg'),path.join(output,'shiguang-islands.jpg'));
-fs.cpSync(path.join(root,'island-art'),path.join(output,'island-art'),{recursive:true});
+// Only the cozy illustrations are used by the current UI. Keep legacy artwork in
+// the repository, but remove it from the deploy output (including stale builds).
+fs.rmSync(path.join(output,'island-art'),{recursive:true,force:true});
+fs.cpSync(path.join(root,'island-art','cozy'),path.join(output,'island-art','cozy'),{recursive:true});
 console.log('Verified static assets prepared in public/');
