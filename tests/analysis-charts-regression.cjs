@@ -8,7 +8,8 @@ b.ledger.transfers=[{id:'payment',date,fromAccount:'銀行',toAccount:'信用卡
 b.assets.dividends=[{id:'d',date,amount:5,currency:'USD'}];
 b.assets.purchaseRecords=[{id:'buy1',date,code:'00981A',market:'TW',currency:'TWD',shares:7000,price:28.8,fee:287},{id:'buy2',date,code:'00981A',market:'TW',currency:'TWD',shares:2000,price:28.16,fee:80},{id:'us',date,code:'AMAT',market:'US',currency:'USD',shares:10,price:418.8,fee:2.51,actualSettlementAmount:135919,actualSettlementCurrency:'TWD'}];
 b.assets.marketPrices={'TW:00981A':{price:28.88},'US:AMAT':{price:430}};b.assets.us=[{id:'m',code:'MISSING',shares:1,price:10,currency:'USD'}];
-b.assets.financialSnapshots=[{date,net:100},{date:month+'-02',net:200},{date:month+'-03',net:null}];b.assets.assetSnapshots=[{date,net:150}];
+const [year,monthNumber]=month.split('-').map(Number),previous=new Date(year,monthNumber-2,1),snapshotMonth=`${previous.getFullYear()}-${String(previous.getMonth()+1).padStart(2,'0')}`;
+b.assets.financialSnapshots=[{date:snapshotMonth+'-01',net:100},{date:snapshotMonth+'-02',net:200},{date:snapshotMonth+'-03',net:null}];b.assets.assetSnapshots=[{date:snapshotMonth+'-01',net:150}];
 const m=w.FinanceCharts.model(b,{month,span:6}),last=m.months.at(-1);
 assert.equal(last.income,1150);assert.equal(last.expense,210);assert.equal(last.balance,940);assert.equal(m.categoryRows.find(r=>r.name==='餐飲').value,160);assert.ok(!m.categoryRows.some(r=>r.name==='盤點'));assert.equal(m.budgetRows.find(r=>r.name==='交通').limit,null);
 assert.equal(m.holdings.find(r=>r.code==='00981A').cost,258287);assert.equal(m.holdings.find(r=>r.code==='AMAT').cost,135919);assert.equal(m.holdings.find(r=>r.code==='MISSING').cost,null);assert.equal(m.snapshots.length,2);assert.equal(m.snapshots[0].value,150);assert.ok(m.allocation.every(r=>r.value>0));
