@@ -1028,7 +1028,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="market-data-config.js"></script>
   <script src="finance-center-routes.js?v=20261002-lab"></script>
-  <script src="finance-core.js?v=20261002-zeroall2"></script>
+  <script src="finance-core.js?v=20261206-payments"></script>
   <script src="finance-intelligence.js?v=2"></script>
   <script src="finance-upgrades.js?v=2"></script>
   <script src="finance-storage.js?v=2"></script>
@@ -2076,6 +2076,8 @@ const financeForms=["dailyStatisticsForm","entryFilterForm","ledgerLookupForm","
         let bundle;
         if(!silent&&remote&&window.FinanceExperience&&FinanceSync.conflictRows(local,remote).length){bundle=await FinanceExperience.resolveSync(local,remote);if(!bundle)return false;}
         else bundle=remote?FinanceSync.mergeBundles(local,remote):local;
+        bundle=JSON.parse(JSON.stringify(bundle));
+        FinanceCore.repairCreditBillPayments(bundle);
         if(!silent){
           if(FinanceSync.diffBundles(local,bundle).length&&!await FinanceIntelligenceUI.review(local,bundle,"同步預覽：即將套用至本機"))return false;
           if(!await FinanceIntelligenceUI.review(remote||{ledger:{},assets:{}},bundle,"同步預覽：即將寫入雲端"))return false;
