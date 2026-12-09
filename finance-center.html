@@ -997,13 +997,33 @@
 </style><style>
 #financeMore{width:min(92vw,430px);max-height:78vh;border:0;border-radius:12px;padding:22px}#financeMore form{float:right}#financeMore summary{padding:12px;cursor:pointer}
 .day-marks{color:#57dcb9;font-size:12px;display:block}.category-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.category-summary{margin-block:20px}.category-tiles summary{cursor:pointer;display:grid;justify-items:center;gap:5px;text-align:center;padding:10px}.category-tiles svg{border:1px solid;border-radius:50%;padding:9px;width:44px;height:44px}
-#app:is([data-view=calendar],[data-view=accounts],[data-view=budgets]){background:#19333f;color:#eef6f7;padding:clamp(12px,2vw,26px);border-radius:12px}
-#app:is([data-view=calendar],[data-view=accounts],[data-view=budgets]) :is(.panel,.account-card,.metric,.calendar-entry-card,.inline-item){background:#233e49;color:#eff8fa;border:1px solid #526871;box-shadow:none}
-#app:is([data-view=calendar],[data-view=accounts],[data-view=budgets]) :is(.panel,.account-card,.calendar-entry-card) :is(h3,p,label){color:inherit}
-.category-summary.expense,.calendar-entry-card.expense .money-value{color:#ffce33}.category-summary.income,.calendar-entry-card.income .money-value{color:#45daea}
-#app .calendar-day{background:transparent;color:#eff8fa;border:1px solid transparent}#app .calendar-day.selected{border-color:#eff8fa}.calendar-weekdays{color:#a6bec7}
+
+/* Light surfaces match the existing forms, tables and account groups. */
+#app .category-summary{color:#203a34}
+#app .category-tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));align-items:start}
+#app .category-tiles details{min-width:0;background:#fff;border:1px solid #ccd8d3;border-radius:10px;padding:0}
+#app .category-tiles details>summary{display:flex!important;flex-flow:column nowrap;align-items:center;justify-content:center;gap:5px;padding:12px 6px;color:#263d37;line-height:1.4}
+#app .category-tiles summary::after{display:none}
+#app .category-tiles summary strong{white-space:nowrap;color:#8a4612;font-variant-numeric:tabular-nums}
+#app .category-summary.income summary strong{color:#08675b}
+#app .category-tiles small{color:#50605c}
+#app .category-tiles details p{padding-inline:10px;overflow-wrap:anywhere}
+#app .metric-card:first-child{background:#245345!important;color:#fff!important}
+#app .metric-card:first-child :is(span,strong,small){color:#fff!important}
+#app .day-marks{color:#08775f}
 @media(min-width:900px){#app .calendar-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
-@media(max-width:760px){.mobile-nav{background:#19333f!important}.mobile-nav button{color:#d9e8eb!important}.mobile-nav button.active{background:#315564!important}.mobile-nav svg{width:21px;height:21px}#app .calendar-grid,#app .calendar-weekdays{min-width:0;grid-template-columns:repeat(7,minmax(0,1fr))}#app .calendar-day{min-width:0;min-height:48px;padding:3px}#app .calendar-day :is(.calendar-day-lines,.calendar-count,.calendar-bill-summary){display:none}.category-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ #app .calendar-scroll>.calendar-weekdays,#app .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:0;gap:3px}
+ #app .calendar-grid .calendar-day{display:grid;place-content:center;justify-items:center;min-width:0;min-height:0;height:46px;padding:2px}
+ #app .calendar-grid .blank{display:block;visibility:hidden}
+ #app .calendar-day :is(.calendar-day-lines,.calendar-count,.calendar-bill-summary){display:none}
+ #app .calendar-day.selected{outline:2px solid #126758;outline-offset:-2px}
+ body nav.mobile-nav{background:#fff!important}
+ body nav.mobile-nav button{color:#243e36!important;background:#fff!important}
+ body nav.mobile-nav button:is(:hover,:focus-visible,:active,.active,[aria-current=page]){background:#215345!important;color:#fff!important}
+ body nav.mobile-nav button :is(span,svg){color:inherit!important}
+ body nav.mobile-nav svg{width:21px;height:21px}
+}
 </style></head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -1849,7 +1869,8 @@ function creditBillEntries(bill) {
       const moreLinks=document.getElementById("financeMoreLinks");
       if(!moreLinks.children.length) moreLinks.innerHTML=Object.entries(routes).map(([domain,group])=>`<details><summary>${esc(group.label)}</summary>${group.tabs.map(([tab,label])=>`<button class="action-btn" data-go="${domain}/${tab}" onclick="this.closest('dialog').close()">${esc(label)}</button>`).join("")}</details>`).join("");
       document.querySelectorAll(".mobile-nav button").forEach(button=>{
-        const active=button.dataset.go===state.domain+"/"+state.tab;
+        const section=state.domain==="accounts"?"accounts/accounts":state.domain==="analysis"?"analysis/trends":state.domain==="daily"?(state.tab==="budgets"?"daily/budgets":"daily/calendar"):"";
+        const active=(button.dataset.go||"")===section;
         button.classList.toggle("active",active);
         button.setAttribute("aria-current",active?"page":"false");
       });
