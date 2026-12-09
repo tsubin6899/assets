@@ -43,7 +43,7 @@
   return largest?{...largest,label:largest.percent>0?`${largest.category}比上月多 ${largest.percent}%`:`${largest.category}支出增加`}:null;
  }
  function categoryGuide(change){
-  const sprite='<span class="island-inline-character island-inline-character--lookout" aria-hidden="true"></span>';
+  const sprite="";
   return change?`<button type="button" class="fc-category-guide" data-chart-category="${esc(change.category)}">${sprite}<span>${esc(change.label)}<small>查看交易明細</small></span></button>`
    :`<p class="fc-category-guide">${sprite}<span>本月沒有支出分類比上月增加</span></p>`;
  }
@@ -99,7 +99,7 @@
    offset+=length;
    return arc;
   }).join('');
-  const decoration=animal?`<foreignObject x="4" y="164" width="34" height="34" aria-hidden="true" pointer-events="none"><span class="fc-donut-animal" style="background-image:url(island-art/cozy/${animal}-steps.webp)"></span></foreignObject>`:"";
+  const decoration="";
   return `<div class="fc-allocation"><svg viewBox="0 0 200 200" role="img" aria-label="${label}；各項金額與占比見旁側列表">${arcs}${decoration}<text x="100" y="95" text-anchor="middle" class="fc-donut-title">${label}</text><text x="100" y="120" text-anchor="middle" class="fc-donut-count">${centerAmount===undefined?`${rows.length} ${unit}`:`<tspan class="money-value ${amountTone(centerTone??0)}" font-size="14">${esc(centerAmount)}</tspan>`}</text></svg><ul class="fc-allocation-list">${rows.map(r=>`<li><span><i style="background:${r.color}"></i>${esc(r.name)}</span><strong><span class="money-value ${amountTone(r.amount??0)}">${r.amount===undefined?money(r.value):signedTwd(r.amount)}</span><small>${(r.value/total*100).toFixed(1)}%</small></strong></li>`).join('')}</ul></div>`;
  }
  function allocation(m){

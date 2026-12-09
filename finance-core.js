@@ -103,6 +103,11 @@
     const [year, monthNumber] = String(month).split("-").map(Number);
     return new Date(year, monthNumber, 0).getDate();
   }
+  function recurringAnnualMonth(rule, fallback = monthOf()) {
+    const month = Number(rule?.annualMonth);
+    if (Number.isInteger(month) && month >= 1 && month <= 12) return month;
+    return Number(String(rule?.startMonth || rule?.createdAt || fallback).slice(5, 7));
+  }
   function recurringDatesForMonth(rule, month = monthOf()) {
     const cycle = ["weekly", "monthly", "yearly"].includes(rule?.cycle) ? rule.cycle : "monthly";
     const endDate = String(rule?.endDate || "");
@@ -119,8 +124,7 @@
       return dates;
     }
     if (cycle === "yearly") {
-      const annualMonth = String(rule?.startMonth || rule?.createdAt || month).slice(5, 7);
-      if (month.slice(5, 7) !== annualMonth) return [];
+      if (Number(month.slice(5, 7)) !== recurringAnnualMonth(rule, month)) return [];
     }
     const date = `${month}-${String(Math.min(Math.max(1, number(rule?.day) || 1), daysInMonth(month))).padStart(2, "0")}`;
     return (!startDate || date >= startDate) && (!endDate || date <= endDate) ? [date] : [];
@@ -1448,6 +1452,7 @@
       day: Math.min(31, Math.max(1, number(values.day) || 1)), endDate: values.endDate || "", startMonth: monthOf(), startDate: localDate(), createdAt: nowIso()
     };
     if (!row.name || !row.amount || !row.account) throw new Error("請完整填寫固定收支");
+    if (row.cycle === "yearly") row.annualMonth = recurringAnnualMonth(values);
     ledger.recurringRules.push(row);
     ledger.categories[row.type] = unique([...(ledger.categories[row.type] || []), row.category]);
     return persist(ledger, assets, "新增固定收支");
@@ -1458,6 +1463,7 @@
     const row = ledger.recurringRules.find(item => item.id === id);
     if (!row) throw new Error("找不到這筆固定收支");
     Object.assign(row, { type: values.type === "income" ? "income" : "expense", name: String(values.name || "").trim(), amount: Math.max(0, number(values.amount)), category: values.category || "未分類", item: values.item || "", account: values.account || "", cycle: ["weekly", "monthly", "yearly"].includes(values.cycle) ? values.cycle : "monthly", day: Math.min(31, Math.max(1, number(values.day) || 1)), endDate: values.endDate || "", updatedAt: nowIso() });
+    if (row.cycle === "yearly") row.annualMonth = recurringAnnualMonth({ ...row, annualMonth: values.annualMonth || row.annualMonth });
     return persist(ledger, assets, "修改固定收支");
   }
 
@@ -1966,7 +1972,7 @@
 
   window.FinanceCore = {
     creditBillEntriesForPeriod, tradeNetAmount, tradeTwdAmount, tradeAccountAmount, setTradeSettlement, previewReconciliationRefresh, applyReconciliationRefresh, VERSION, KEYS, load, touch, persist, insights, buildEvents, accountBalances, assetSummary, monthSummary, alerts, setCreditEntryManualPaymentComplete, setCardFeeRate, setBankFee, saveBankStatement,
-    recurringDatesForMonth, recurringOccurrences, materializeDueRecurring, repairRecurringEntries,
+    recurringAnnualMonth, recurringDatesForMonth, recurringOccurrences, materializeDueRecurring, repairRecurringEntries,
     addEntry, updateEntry, removeEntry, repairOrphanForeignCardFees, saveEntryTemplate, removeTemplate, importEntries, importTradeRows, importBatches, undoImportBatch, addTransfer, updateTransfer, removeTransfer, addPurchase, importBrokerFills, addDividend,
     addAccount, updateAccount, addCreditBill, updateCreditBill, removeCreditBill, setCreditBillPaid, repairCreditBillPayments, setCreditStatementEntryChecked, setCreditBillReconciled, excludeCreditStatementEntryFromBill, moveCreditStatementEntryToNextPeriod,
     addRecurring, updateRecurring, removeRecurring, saveCategory, removeCategory, saveItem, removeItem, saveExpenseCategory, removeExpenseCategory, saveExpenseItem, removeExpenseItem, saveCategoryRule, removeCategoryRule, upsertBudget, removeBudget,

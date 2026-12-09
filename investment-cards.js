@@ -3,7 +3,7 @@
   const titles={portfolioLab:['每日投資摘要','資料核對工作台','每日資產歷史與變化解釋','投資決策日誌','產業分類與 ETF 穿透曝險','備份與服務健康中心'],investmentOperations:[],fubonReview:[]};
   const tableTitles={review:['待核對事項'],history:['每日估值紀錄'],journal:['決策與檢討紀錄'],exposure:['產業分布','穿透個股','ETF 資料覆蓋','ETF 重疊比較'],performance:['交易費用明細','整合提醒'],calendar:['交割與股息日程']};
   function layout(section,state){
-    if(!section||section.dataset.cardsReady)return;
+    if(!section||section.dataset.cardsReady||section.querySelector(':scope > .daily-invest-report'))return;
     section.dataset.cardsReady='1';section.classList.add('investment-card-layout');
     const nodes=[...section.childNodes];let card=null,index=0;
     const make=(name,kind='')=>{const el=document.createElement('div');el.className='investment-card '+kind;if(name){const h=document.createElement('h4');h.textContent=name;el.append(h);}section.append(el);return el;};
