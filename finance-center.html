@@ -1024,6 +1024,25 @@
  body nav.mobile-nav button :is(span,svg){color:inherit!important}
  body nav.mobile-nav svg{width:21px;height:21px}
 }
+</style><style id="finance-heading-navigation">
+.page > .page-heading.island-page-heading,
+.page > .report-head.island-page-heading {
+  width:100%;min-width:0;margin:0 0 20px;padding:18px 20px 16px;
+  border:0;border-radius:0;box-shadow:none;background:transparent;
+}
+.page > .page-heading.island-page-heading h2,
+.page > .report-head.island-page-heading h2 {margin:0;color:#203b31}
+.page > .page-heading.island-page-heading p {margin:7px 0 0;max-width:65ch;line-height:1.55}
+.page > .report-head.island-page-heading nav {gap:8px}
+@media(max-width:760px){
+  .page > .page-heading.island-page-heading,
+  .page > .report-head.island-page-heading {padding:18px 18px 14px!important;margin:0 0 12px!important}
+  .page > .page-heading.island-page-heading h2,
+  .page > .report-head.island-page-heading h2 {font-size:clamp(25px,7vw,32px)}
+  .secondary-nav {padding-inline:12px!important}
+  .secondary-nav .secondary-track {scrollbar-width:none;scroll-snap-type:x proximity}
+  .secondary-nav .secondary-track button {scroll-snap-align:center}
+}
 </style></head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -1072,11 +1091,13 @@
   </aside>
   <aside id="saveFeedback" class="workflow-feedback" role="status" aria-live="polite" hidden></aside><section id="marketFeedback" class="workflow-feedback market-feedback" role="status" aria-live="polite" hidden></section>
   <main class="page" id="app" tabindex="-1"></main>
-  <nav class="mobile-nav" aria-label="手機主要功能"><button type="button" data-go="daily/calendar"><i data-lucide="calendar-days"></i><span>今天</span></button>
-<button type="button" data-go="accounts/accounts"><i data-lucide="wallet"></i><span>餘額</span></button>
-<button type="button" data-go="daily/budgets"><i data-lucide="chart-pie"></i><span>預算</span></button>
-<button type="button" data-go="analysis/trends"><i data-lucide="chart-column"></i><span>報表</span></button>
-<button type="button" onclick="document.getElementById('financeMore').showModal()"><i data-lucide="menu"></i><span>更多</span></button></nav><dialog id="financeMore"><form method="dialog"><button>關閉</button></form><h2>更多功能</h2><div id="financeMoreLinks"></div></dialog>
+  <nav class="mobile-nav" aria-label="手機主要功能">
+    <button type="button" data-domain="home"><i data-lucide="layout-dashboard"></i><span>總覽</span></button>
+    <button type="button" data-domain="daily"><i data-lucide="notebook-pen"></i><span>記帳</span></button>
+    <button type="button" data-domain="accounts"><i data-lucide="wallet"></i><span>帳務</span></button>
+    <button type="button" data-domain="investments"><i data-lucide="chart-pie"></i><span>投資</span></button>
+    <button type="button" data-domain="analysis"><i data-lucide="chart-column"></i><span>洞察</span></button>
+  </nav><dialog id="financeMore"><form method="dialog"><button>關閉</button></form><h2>更多功能</h2><div id="financeMoreLinks"></div></dialog>
   <input id="importFile" type="file" accept="application/json" hidden>
   <input id="importCsvFile" type="file" accept=".csv,text/csv" hidden>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1222,10 +1243,13 @@
         if(button.dataset.domain===state.domain)button.setAttribute("aria-current","true");
         else button.removeAttribute("aria-current");
       });
-      secondaryNav.innerHTML = route.tabs.map(([id,label]) => `<button type="button" class="${id===state.tab?'active':''}" aria-current="${id===state.tab?'page':'false'}" data-tab="${id}"><i data-lucide="${tabIcons[state.domain]?.[id]||'circle'}" aria-hidden="true"></i>${esc(label)}</button>`).join("");
+      secondaryNav.setAttribute("aria-label", `${island}的次選單`);
+      secondaryNav.innerHTML = route.tabs.map(([id,label]) => `<button type="button" class="${id===state.tab?'active':''}" aria-current="${id===state.tab?'page':'false'}" data-domain-tab="${state.domain}" data-tab="${id}"><i data-lucide="${tabIcons[state.domain]?.[id]||'circle'}" aria-hidden="true"></i>${esc(label)}</button>`).join("");
       if(matchMedia("(max-width:760px)").matches){
         const active=secondaryNav.querySelector(".active");
-        if(active)secondaryNav.scrollLeft=active.offsetLeft-(secondaryNav.clientWidth-active.offsetWidth)/2;
+        if(active) requestAnimationFrame(() => {
+          secondaryNav.scrollLeft=active.offsetLeft-(secondaryNav.clientWidth-active.offsetWidth)/2;
+        });
       }
 
 
@@ -1868,12 +1892,6 @@ function creditBillEntries(bill) {
       app.dataset.view = state.tab;
       const moreLinks=document.getElementById("financeMoreLinks");
       if(!moreLinks.children.length) moreLinks.innerHTML=Object.entries(routes).map(([domain,group])=>`<details><summary>${esc(group.label)}</summary>${group.tabs.map(([tab,label])=>`<button class="action-btn" data-go="${domain}/${tab}" onclick="this.closest('dialog').close()">${esc(label)}</button>`).join("")}</details>`).join("");
-      document.querySelectorAll(".mobile-nav button").forEach(button=>{
-        const section=state.domain==="accounts"?"accounts/accounts":state.domain==="analysis"?"analysis/trends":state.domain==="daily"?(state.tab==="budgets"?"daily/budgets":"daily/calendar"):"";
-        const active=(button.dataset.go||"")===section;
-        button.classList.toggle("active",active);
-        button.setAttribute("aria-current",active?"page":"false");
-      });
       let content=renderer();
       
       if(state.domain==="home" && state.tab==="actions")content+=FinanceIntelligenceUI.home(current);
@@ -1965,7 +1983,7 @@ function creditBillEntries(bill) {
         return;
       }
       const domainControl=event.target.closest(".primary-nav [data-domain],.mobile-nav [data-domain]");const domain=domainControl?.dataset.domain;if(domain){setRoute(domain);return}
-      const tab=event.target.closest("[data-tab]")?.dataset.tab;if(tab){document.querySelectorAll(":popover-open").forEach(node=>node.hidePopover());setRoute(state.domain,tab);return}
+      const tabControl=event.target.closest("#secondaryNav [data-tab]");if(tabControl){document.querySelectorAll(":popover-open").forEach(node=>node.hidePopover());setRoute(tabControl.dataset.domainTab,tabControl.dataset.tab);return}
       const tradeCode=event.target.closest('[data-trade-code]')?.dataset.tradeCode;if(tradeCode){ui.tradeFilter={code:tradeCode,start:'',end:'',type:''};setRoute('investments','trades');return}if(event.target.closest('[data-clear-trade-filter]')){ui.tradeFilter={code:'',start:'',end:'',type:''};FinanceWorkflow.remember({filter:ui.tradeFilter});render();return}
       const islandCategory=event.target.closest("[data-island-category]")?.dataset.islandCategory;
       if(islandCategory){
