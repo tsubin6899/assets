@@ -1043,6 +1043,16 @@
   .secondary-nav .secondary-track {scrollbar-width:none;scroll-snap-type:x proximity}
   .secondary-nav .secondary-track button {scroll-snap-align:center}
 }
+</style><style id="finance-mobile-fixed-header">
+@media (max-width:760px) {
+  body { padding-top:var(--header-height,64px); }
+  .app-header {
+    position:fixed!important;inset:0 0 auto 0;z-index:225;
+    width:100%;max-width:100%;background:#fbf8ef;
+    border-bottom:1px solid #d7e1d7;box-shadow:0 4px 16px #173b3218;
+  }
+  .app-header .brand-row { min-height:60px; }
+}
 </style></head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
