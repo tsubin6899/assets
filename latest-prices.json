@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T12:43:52+00:00",
+  "generatedAt": "2026-12-25T12:30:39+00:00",
   "prices": {
     "TW:0050": {
       "symbol": "0050",
@@ -12,7 +12,7 @@
       "change": 2.2,
       "changePercent": 2.5273,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:22+00:00"
+      "fetchedAt": "2026-12-25T12:30:01+00:00"
     },
     "TW:009816": {
       "symbol": "009816",
@@ -25,7 +25,7 @@
       "change": 0.3,
       "changePercent": 2.3529,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:23+00:00"
+      "fetchedAt": "2026-12-25T12:30:02+00:00"
     },
     "TW:00981A": {
       "symbol": "00981A",
@@ -38,7 +38,7 @@
       "change": 0.85,
       "changePercent": 4.5576,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:24+00:00"
+      "fetchedAt": "2026-12-25T12:30:03+00:00"
     },
     "TW:00988A": {
       "symbol": "00988A",
@@ -51,7 +51,7 @@
       "change": 0.47,
       "changePercent": 3.6098,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:25+00:00"
+      "fetchedAt": "2026-12-25T12:30:04+00:00"
     },
     "TW:00991A": {
       "symbol": "00991A",
@@ -64,7 +64,7 @@
       "change": 0.41,
       "changePercent": 3.9537,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:26+00:00"
+      "fetchedAt": "2026-12-25T12:30:05+00:00"
     },
     "TW:2330": {
       "symbol": "2330",
@@ -77,7 +77,7 @@
       "change": 55.0,
       "changePercent": 2.6634,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:27+00:00"
+      "fetchedAt": "2026-12-25T12:30:06+00:00"
     },
     "TW:00919": {
       "symbol": "00919",
@@ -90,7 +90,7 @@
       "change": 0.29,
       "changePercent": 1.121,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:28+00:00"
+      "fetchedAt": "2026-12-25T12:30:07+00:00"
     },
     "TW:00937B": {
       "symbol": "00937B",
@@ -103,7 +103,7 @@
       "change": 0.02,
       "changePercent": 0.1404,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:29+00:00"
+      "fetchedAt": "2026-12-25T12:30:09+00:00"
     },
     "TW:00940": {
       "symbol": "00940",
@@ -116,7 +116,7 @@
       "change": 0.1,
       "changePercent": 0.885,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:30+00:00"
+      "fetchedAt": "2026-12-25T12:30:10+00:00"
     },
     "TW:00878": {
       "symbol": "00878",
@@ -129,7 +129,7 @@
       "change": 0.26,
       "changePercent": 0.9472,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:31+00:00"
+      "fetchedAt": "2026-12-25T12:30:11+00:00"
     },
     "TW:2603": {
       "symbol": "2603",
@@ -142,7 +142,7 @@
       "change": -0.5,
       "changePercent": -0.1949,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:32+00:00"
+      "fetchedAt": "2026-12-25T12:30:12+00:00"
     },
     "TW:2617": {
       "symbol": "2617",
@@ -155,7 +155,7 @@
       "change": 0.0,
       "changePercent": 0.0,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:32+00:00"
+      "fetchedAt": "2026-12-25T12:30:13+00:00"
     },
     "TW:3013": {
       "symbol": "3013",
@@ -168,7 +168,7 @@
       "change": 1.9,
       "changePercent": 3.0596,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:33+00:00"
+      "fetchedAt": "2026-12-25T12:30:14+00:00"
     },
     "TW:2344": {
       "symbol": "2344",
@@ -181,7 +181,7 @@
       "change": -1.9,
       "changePercent": -1.9,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:34+00:00"
+      "fetchedAt": "2026-12-25T12:30:15+00:00"
     },
     "TW:1799": {
       "symbol": "1799",
@@ -194,7 +194,7 @@
       "change": -1.85,
       "changePercent": -6.1564,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:35+00:00"
+      "fetchedAt": "2026-12-25T12:30:16+00:00"
     },
     "TW:00999A": {
       "symbol": "00999A",
@@ -207,7 +207,7 @@
       "change": 0.19,
       "changePercent": 2.4643,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:35+00:00"
+      "fetchedAt": "2026-12-25T12:30:17+00:00"
     },
     "TW:00403A": {
       "symbol": "00403A",
@@ -220,7 +220,7 @@
       "change": 0.25,
       "changePercent": 3.5162,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:36+00:00"
+      "fetchedAt": "2026-12-25T12:30:18+00:00"
     },
     "TW:00993A": {
       "symbol": "00993A",
@@ -233,7 +233,7 @@
       "change": 0.26,
       "changePercent": 3.11,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:37+00:00"
+      "fetchedAt": "2026-12-25T12:30:20+00:00"
     },
     "TW:2317": {
       "symbol": "2317",
@@ -246,7 +246,7 @@
       "change": 5.5,
       "changePercent": 2.5057,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:38+00:00"
+      "fetchedAt": "2026-12-25T12:30:21+00:00"
     },
     "TW:2454": {
       "symbol": "2454",
@@ -259,7 +259,7 @@
       "change": 5.0,
       "changePercent": 0.1425,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:39+00:00"
+      "fetchedAt": "2026-12-25T12:30:22+00:00"
     },
     "TW:2382": {
       "symbol": "2382",
@@ -272,7 +272,7 @@
       "change": 6.5,
       "changePercent": 2.2453,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:39+00:00"
+      "fetchedAt": "2026-12-25T12:30:22+00:00"
     },
     "TW:2408": {
       "symbol": "2408",
@@ -285,7 +285,7 @@
       "change": -6.5,
       "changePercent": -2.3508,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:40+00:00"
+      "fetchedAt": "2026-12-25T12:30:24+00:00"
     },
     "TW:2337": {
       "symbol": "2337",
@@ -298,7 +298,7 @@
       "change": -0.1,
       "changePercent": -0.1681,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:41+00:00"
+      "fetchedAt": "2026-12-25T12:30:25+00:00"
     },
     "TW:3376": {
       "symbol": "3376",
@@ -311,7 +311,7 @@
       "change": 1.3,
       "changePercent": 1.625,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:42+00:00"
+      "fetchedAt": "2026-12-25T12:30:25+00:00"
     },
     "TW:2303": {
       "symbol": "2303",
@@ -324,7 +324,7 @@
       "change": 0.2,
       "changePercent": 0.2436,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:42+00:00"
+      "fetchedAt": "2026-12-25T12:30:26+00:00"
     },
     "TW:3231": {
       "symbol": "3231",
@@ -337,7 +337,7 @@
       "change": 3.5,
       "changePercent": 2.439,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:43+00:00"
+      "fetchedAt": "2026-12-25T12:30:27+00:00"
     },
     "TW:2308": {
       "symbol": "2308",
@@ -350,7 +350,7 @@
       "change": 45.0,
       "changePercent": 4.5455,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:44+00:00"
+      "fetchedAt": "2026-12-25T12:30:28+00:00"
     },
     "TW:2327": {
       "symbol": "2327",
@@ -363,7 +363,7 @@
       "change": 4.0,
       "changePercent": 1.2539,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:44+00:00"
+      "fetchedAt": "2026-12-25T12:30:29+00:00"
     },
     "TW:3037": {
       "symbol": "3037",
@@ -376,7 +376,7 @@
       "change": 29.0,
       "changePercent": 5.4511,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:45+00:00"
+      "fetchedAt": "2026-12-25T12:30:30+00:00"
     },
     "TW:1802": {
       "symbol": "1802",
@@ -389,7 +389,7 @@
       "change": 0.0,
       "changePercent": 0.0,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:46+00:00"
+      "fetchedAt": "2026-12-25T12:30:31+00:00"
     },
     "TW:4958": {
       "symbol": "4958",
@@ -402,241 +402,241 @@
       "change": 2.0,
       "changePercent": 0.7678,
       "source": "TWSE MIS official API",
-      "fetchedAt": "2026-12-24T12:43:46+00:00"
+      "fetchedAt": "2026-12-25T12:30:32+00:00"
     },
     "US:AMAT": {
       "symbol": "AMAT",
       "yahooSymbol": "AMAT",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 302.12,
+      "price": 297.52,
       "currency": "USD",
-      "previousClose": 299.945,
-      "change": 2.175,
-      "changePercent": 0.7251,
+      "previousClose": 302.12,
+      "change": -4.6,
+      "changePercent": -1.5226,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:47+00:00"
+      "fetchedAt": "2026-12-25T12:30:33+00:00"
     },
     "US:SPCX": {
       "symbol": "SPCX",
       "yahooSymbol": "SPCX",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 154.91,
+      "price": 155.15,
       "currency": "USD",
-      "previousClose": 150.35,
-      "change": 4.56,
-      "changePercent": 3.0329,
+      "previousClose": 154.91,
+      "change": 0.24,
+      "changePercent": 0.1549,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:47+00:00"
+      "fetchedAt": "2026-12-25T12:30:33+00:00"
     },
     "US:TSM": {
       "symbol": "TSM",
       "yahooSymbol": "TSM",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 349.85,
+      "price": 348.11,
       "currency": "USD",
-      "previousClose": 347.09,
-      "change": 2.76,
-      "changePercent": 0.7952,
+      "previousClose": 349.85,
+      "change": -1.74,
+      "changePercent": -0.4974,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:47+00:00"
+      "fetchedAt": "2026-12-25T12:30:33+00:00"
     },
     "US:UMC": {
       "symbol": "UMC",
       "yahooSymbol": "UMC",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 12.84,
+      "price": 12.52,
       "currency": "USD",
-      "previousClose": 12.76,
-      "change": 0.08,
-      "changePercent": 0.627,
+      "previousClose": 12.84,
+      "change": -0.32,
+      "changePercent": -2.4922,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:48+00:00"
+      "fetchedAt": "2026-12-25T12:30:34+00:00"
     },
     "US:NVDA": {
       "symbol": "NVDA",
       "yahooSymbol": "NVDA",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 140.81,
+      "price": 141.83,
       "currency": "USD",
-      "previousClose": 134.93,
-      "change": 5.88,
-      "changePercent": 4.3578,
+      "previousClose": 140.81,
+      "change": 1.02,
+      "changePercent": 0.7244,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:48+00:00"
+      "fetchedAt": "2026-12-25T12:30:34+00:00"
     },
     "US:AAPL": {
       "symbol": "AAPL",
       "yahooSymbol": "AAPL",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 342.43,
+      "price": 345.67,
       "currency": "USD",
-      "previousClose": 341.54,
-      "change": 0.89,
-      "changePercent": 0.2606,
+      "previousClose": 342.43,
+      "change": 3.24,
+      "changePercent": 0.9462,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:48+00:00"
+      "fetchedAt": "2026-12-25T12:30:34+00:00"
     },
     "US:GOOG": {
       "symbol": "GOOG",
       "yahooSymbol": "GOOG",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 285.5,
+      "price": 289.2,
       "currency": "USD",
-      "previousClose": 286.02,
-      "change": -0.52,
-      "changePercent": -0.1818,
+      "previousClose": 285.5,
+      "change": 3.7,
+      "changePercent": 1.296,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:49+00:00"
+      "fetchedAt": "2026-12-25T12:30:35+00:00"
     },
     "US:MSFT": {
       "symbol": "MSFT",
       "yahooSymbol": "MSFT",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 460.21,
+      "price": 466.63,
       "currency": "USD",
-      "previousClose": 458.91,
-      "change": 1.3,
-      "changePercent": 0.2833,
+      "previousClose": 460.21,
+      "change": 6.42,
+      "changePercent": 1.395,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:49+00:00"
+      "fetchedAt": "2026-12-25T12:30:35+00:00"
     },
     "US:INTC": {
       "symbol": "INTC",
       "yahooSymbol": "INTC",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 58.0,
+      "price": 57.07,
       "currency": "USD",
-      "previousClose": 56.87,
-      "change": 1.13,
-      "changePercent": 1.987,
+      "previousClose": 58.0,
+      "change": -0.93,
+      "changePercent": -1.6034,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:49+00:00"
+      "fetchedAt": "2026-12-25T12:30:35+00:00"
     },
     "US:MU": {
       "symbol": "MU",
       "yahooSymbol": "MU",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 771.03,
+      "price": 760.19,
       "currency": "USD",
-      "previousClose": 773.915,
-      "change": -2.885,
-      "changePercent": -0.3728,
+      "previousClose": 771.03,
+      "change": -10.84,
+      "changePercent": -1.4059,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:50+00:00"
+      "fetchedAt": "2026-12-25T12:30:36+00:00"
     },
     "US:SNDK": {
       "symbol": "SNDK",
       "yahooSymbol": "SNDK",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 87.315,
+      "price": 87.46,
       "currency": "USD",
-      "previousClose": 86.34,
-      "change": 0.975,
-      "changePercent": 1.1293,
+      "previousClose": 87.315,
+      "change": 0.145,
+      "changePercent": 0.1661,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:50+00:00"
+      "fetchedAt": "2026-12-25T12:30:36+00:00"
     },
     "US:META": {
       "symbol": "META",
       "yahooSymbol": "META",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 730.22,
+      "price": 736.89,
       "currency": "USD",
-      "previousClose": 732.04,
-      "change": -1.82,
-      "changePercent": -0.2486,
+      "previousClose": 730.22,
+      "change": 6.67,
+      "changePercent": 0.9134,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:50+00:00"
+      "fetchedAt": "2026-12-25T12:30:36+00:00"
     },
     "US:TSLA": {
       "symbol": "TSLA",
       "yahooSymbol": "TSLA",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 394.02,
+      "price": 393.52,
       "currency": "USD",
-      "previousClose": 392.16,
-      "change": 1.86,
-      "changePercent": 0.4743,
+      "previousClose": 394.02,
+      "change": -0.5,
+      "changePercent": -0.1269,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:51+00:00"
+      "fetchedAt": "2026-12-25T12:30:37+00:00"
     },
     "US:AMZN": {
       "symbol": "AMZN",
       "yahooSymbol": "AMZN",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 273.24,
+      "price": 274.21,
       "currency": "USD",
-      "previousClose": 272.83,
-      "change": 0.41,
-      "changePercent": 0.1503,
+      "previousClose": 273.24,
+      "change": 0.97,
+      "changePercent": 0.355,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:51+00:00"
+      "fetchedAt": "2026-12-25T12:30:37+00:00"
     },
     "US:AMD": {
       "symbol": "AMD",
       "yahooSymbol": "AMD",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 487.62,
+      "price": 481.1,
       "currency": "USD",
-      "previousClose": 475.64,
-      "change": 11.98,
-      "changePercent": 2.5187,
+      "previousClose": 487.62,
+      "change": -6.52,
+      "changePercent": -1.3371,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:51+00:00"
+      "fetchedAt": "2026-12-25T12:30:37+00:00"
     },
     "US:VT": {
       "symbol": "VT",
       "yahooSymbol": "VT",
       "market": "US",
       "instrumentType": "ETF",
-      "price": 149.89,
+      "price": 150.92,
       "currency": "USD",
-      "previousClose": 148.8,
-      "change": 1.09,
-      "changePercent": 0.7325,
+      "previousClose": 149.89,
+      "change": 1.03,
+      "changePercent": 0.6872,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:52+00:00"
+      "fetchedAt": "2026-12-25T12:30:38+00:00"
     },
     "US:QQQ": {
       "symbol": "QQQ",
       "yahooSymbol": "QQQ",
       "market": "US",
       "instrumentType": "ETF",
-      "price": 677.26,
+      "price": 680.84,
       "currency": "USD",
-      "previousClose": 669.19,
-      "change": 8.07,
-      "changePercent": 1.2059,
+      "previousClose": 677.26,
+      "change": 3.58,
+      "changePercent": 0.5286,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:52+00:00"
+      "fetchedAt": "2026-12-25T12:30:38+00:00"
     },
     "US:SKHY": {
       "symbol": "SKHY",
       "yahooSymbol": "SKHY",
       "market": "US",
       "instrumentType": "EQUITY",
-      "price": 127.49,
+      "price": 124.43,
       "currency": "USD",
-      "previousClose": 125.34,
-      "change": 2.15,
-      "changePercent": 1.7153,
+      "previousClose": 127.49,
+      "change": -3.06,
+      "changePercent": -2.4002,
       "source": "Yahoo Finance chart API",
-      "fetchedAt": "2026-12-24T12:43:52+00:00"
+      "fetchedAt": "2026-12-25T12:30:38+00:00"
     }
   },
   "errors": []
